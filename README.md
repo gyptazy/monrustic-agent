@@ -29,6 +29,7 @@ Supported platforms: **Linux**, **FreeBSD / OpenBSD / NetBSD / DragonFly BSD** a
   - [FreeBSD Package](#freebsd-package)
   - [Windows](#windows)
   - [Manual Installation](#manual-installation)
+  - [Container Image](#container-image)
   - [Kubernetes (Helm)](#kubernetes-helm)
   - [From Source](#from-source)
   - [Package Contents](#package-contents)
@@ -198,6 +199,13 @@ install -m 0755 monrustic-agent /usr/local/bin/
 install -m 0640 -g monrustic-agent config/agent.yaml /usr/local/etc/monrustic/agent.yaml   # then edit it
 install -m 0555 freebsd/monrustic_agent /usr/local/etc/rc.d/     # FreeBSD
 sysrc monrustic_agent_enable=YES && service monrustic_agent start
+```
+
+### Container Image
+The official Monrustic agent container image is available for amd64 and arm64 at the following registry:
+
+```
+packages.gyptazy.com/gyptazy/monrustic-agent:latest
 ```
 
 ### Kubernetes (Helm)

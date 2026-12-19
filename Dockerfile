@@ -5,13 +5,13 @@
 # The agent reads its configuration from /etc/monrustic/agent.yaml and plugins from
 # /var/lib/monrustic/plugins, as in the packages.
 
-FROM rust:1-bookworm AS build
+FROM rust:1-trixie AS build
 WORKDIR /src
 COPY Cargo.toml Cargo.lock ./
 COPY src ./src
 RUN cargo build --release --locked
 
-FROM debian:bookworm-slim
+FROM debian:trixie-slim
 # python3 and perl so the example plugins run; ca-certificates for plugins that use HTTPS.
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates python3 perl \

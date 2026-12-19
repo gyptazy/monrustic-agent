@@ -6,9 +6,7 @@
 # `nodes` or into `existingSecret`.
 
 image:
-  # No official image is published yet: build one from the Dockerfile in the
-  # repository root and push it to a registry your cluster can pull from.
-  repository: ghcr.io/gyptazy/monrustic-agent
+  repository: packages.gyptazy.com/gyptazy/monrustic-agent:latest
   # Defaults to the chart's appVersion.
   tag: ""
   pullPolicy: IfNotPresent
